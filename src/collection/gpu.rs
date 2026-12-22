@@ -1,6 +1,9 @@
 #[cfg(feature = "nvidia")]
 pub mod nvidia;
 
+#[cfg(all(target_os = "windows", feature = "gpu"))]
+pub mod amd_windows;
+
 cfg_select! {
     all(target_os = "linux", feature = "gpu") => {
         pub mod intel;
